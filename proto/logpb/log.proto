@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package logpb;
+
+option go_package = "github.com/sipun/mochapot/proto/logpb";
+
+// LogEntry is the protobuf representation of a log entry
+// used for efficient serialization on the Kafka producer/consumer path.
+message LogEntry {
+  // Timestamp as Unix nanoseconds (avoids complex timestamp types)
+  int64 timestamp_unix_ns = 1;
+  string level = 2;
+  string service = 3;
+  string message = 4;
+  // Metadata as string→string map (values are stringified)
+  map<string, string> metadata = 5;
+  string trace_id = 6;
+  string host = 7;
+  string type = 8;
+}
